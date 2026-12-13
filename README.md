@@ -38,7 +38,7 @@ A supplied tour file must contain each city number from 1 to n exactly once. The
 
 ## Benchmarking
 
-The benchmark campaign evaluates the current solver implementation on 21 coordinate instances ranging from 48 to 85,900 cities, across three distance metrics, two initializers and two local-search methods (252 configurations). The subsequent CLI time-limit adjustment did not change the local-search algorithms used in the experiments. All campaign runs used finite search limits of 2,700 seconds for 2-opt and 3,600 seconds for Or-opt.
+The benchmark campaign evaluates the current solver implementation on 21 coordinate instances ranging from 48 to 85,900 cities, across three distance metrics, two initializers and two local-search methods (252 configurations). Subsequent deadline validation changes do not alter the local-search algorithms. A targeted rerun of 36 configurations on att48, berlin52 and pr76 reproduced every recorded initial length, final length, move count and termination status; see [benchmark verification](benchmarks/VERIFICATION.md). All campaign runs used finite search limits of 2,700 seconds for 2-opt and 3,600 seconds for Or-opt.
 
 | Outcome | Configurations |
 | --- | ---: |
@@ -49,15 +49,16 @@ The benchmark campaign evaluates the current solver implementation on 21 coordin
 
 The complete [benchmark results](benchmarks/results.csv) include initial and final tour lengths, accepted moves, search and wall-clock durations, improvement percentages and termination status.
 
-To reproduce the campaign on Linux, install Bash, Python 3, GCC, GNU Make, `sha256sum` and `flock`, and place the exact 21 original `.tsp` files in `instances/`. The script verifies their SHA-256 digests before running. Obtain the instances from the [TSPLIB collection](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/) or the original authorized course distribution; the original byte representation is required.
+To reproduce the campaign on Linux, install Bash, Python 3, GCC, GNU Make, `sha256sum` and `flock`, and obtain the original 21 `.tsp` files. The importer prepares `instances/` from a ZIP archive or directory, verifying SHA-256 checksums before accepting any inputs. The campaign driver independently verifies them again. Obtain the instances from the [TSPLIB collection](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/) or the original authorized course distribution; the original byte representation is required.
 
 ```bash
+python3 benchmarks/import_instances.py /path/to/authorized-instance-archive.zip
 bash run_tsp_campaign.sh
 # Optional: run a small subset of the campaign
 bash run_tsp_campaign.sh --max-runs 12
 ```
 
-The results are measurements from the experimental campaign, not a fresh rerun on GitHub Actions.
+Benchmark timings are hardware-dependent. The complete campaign is separate from the fast automated tests.
 
 The `rounded` metric applies nearest-integer Euclidean distance; it does not automatically implement every TSPLIB edge-weight convention. A local optimum is not a guarantee of global optimality. A time-limited run does not certify local optimality.
 
@@ -82,7 +83,11 @@ make
 bash tests/smoke.sh
 ```
 
-The smoke suite checks all 12 combinations of the three metrics, two automatic initializers and two move types on a synthetic instance, plus rejection of an invalid metric. GitHub Actions builds with warnings treated as errors and runs the same suite on Ubuntu.
+The smoke suite checks all 12 combinations of the three metrics, two automatic initializers and two move types on a synthetic instance, plus rejection of an invalid metric and invalid time limits at both CLI and library level. GitHub Actions builds with warnings treated as errors and runs the same suite on Ubuntu.
+
+## License
+
+The original solver software is provided under the [MIT License](LICENSE). Third-party TSPLIB instance files are not included or relicensed.
 
 ## Author and context
 
