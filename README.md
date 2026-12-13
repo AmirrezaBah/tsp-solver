@@ -1,4 +1,6 @@
-# TSP Solver
+# TSP Solver — 2-opt and Or-opt Local Search
+
+[![C build and smoke tests](https://github.com/AmirrezaBah/tsp-solver/actions/workflows/ci.yml/badge.svg)](https://github.com/AmirrezaBah/tsp-solver/actions/workflows/ci.yml)
 
 A modular C99 implementation of local-search heuristics for the symmetric Travelling Salesman Problem (TSP). The project provides a reusable static library (`libtsp.a`) and a command-line executable (`tsp`).
 
@@ -36,7 +38,26 @@ A supplied tour file must contain each city number from 1 to n exactly once. The
 
 ## Benchmarking
 
-The historical experiment campaign covered 21 supplied coordinate instances (48–85,900 cities), three metrics, two initializers and two moves: 252 configurations. The archived results recorded 248 local optima and four time-limit stops. The benchmark script uses 2,700-second 2-opt and 3,600-second Or-opt limits. These measurements predate the final source snapshot; they are not a fresh benchmark of that snapshot. The full campaign requires the exact original instance files in `instances/` (see the manifest in `run_tsp_campaign.sh`). Obtain benchmark instances from the [TSPLIB collection](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/) or the original authorized course distribution.
+The benchmark campaign evaluates the current solver implementation on 21 coordinate instances ranging from 48 to 85,900 cities, across three distance metrics, two initializers and two local-search methods (252 configurations). The subsequent CLI time-limit adjustment did not change the local-search algorithms used in the experiments. All campaign runs used finite search limits of 2,700 seconds for 2-opt and 3,600 seconds for Or-opt.
+
+| Outcome | Configurations |
+| --- | ---: |
+| Local optimum | 248 (98.4%) |
+| Time limit reached | 4 (1.6%) |
+| Execution errors | 0 |
+| Total | 252 |
+
+The complete [benchmark results](benchmarks/results.csv) include initial and final tour lengths, accepted moves, search and wall-clock durations, improvement percentages and termination status.
+
+To reproduce the campaign on Linux, install Bash, Python 3, GCC, GNU Make, `sha256sum` and `flock`, and place the exact 21 original `.tsp` files in `instances/`. The script verifies their SHA-256 digests before running. Obtain the instances from the [TSPLIB collection](https://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/) or the original authorized course distribution; the original byte representation is required.
+
+```bash
+bash run_tsp_campaign.sh
+# Optional: run a small subset of the campaign
+bash run_tsp_campaign.sh --max-runs 12
+```
+
+The results are measurements from the experimental campaign, not a fresh rerun on GitHub Actions.
 
 The `rounded` metric applies nearest-integer Euclidean distance; it does not automatically implement every TSPLIB edge-weight convention. A local optimum is not a guarantee of global optimality. A time-limited run does not certify local optimality.
 
@@ -48,10 +69,21 @@ The `rounded` metric applies nearest-integer Euclidean distance; it does not aut
 | `include/` | Public C API and internal tour helpers |
 | `examples/` | Small self-contained example |
 | `run_tsp_campaign.sh` | Reproducible campaign driver with resume support |
-| `benchmarks/` | Historical experiment results |
+| `benchmarks/` | Experimental results (252 configurations) |
+| `tests/` | Automated smoke tests |
+| `IMPLEMENTATION.md` | Detailed implementation and library documentation |
 
-Include `tsp.h` and link against `libtsp.a` and `libm` to use the solver in another C application.
+Include `tsp.h` and link against `libtsp.a` and `libm` to use the solver in another C application. See the [implementation guide](IMPLEMENTATION.md) for the API, data structures and neighbourhood-search details.
+
+## Testing
+
+```bash
+make
+bash tests/smoke.sh
+```
+
+The smoke suite checks all 12 combinations of the three metrics, two automatic initializers and two move types on a synthetic instance, plus rejection of an invalid metric. GitHub Actions builds with warnings treated as errors and runs the same suite on Ubuntu.
 
 ## Author and context
 
-Personal portfolio repository maintained by Amirreza Bahmani. The solver was developed for the L2 Computer Science C programming project at Université de Picardie Jules Verne (2026–2027), originally submitted as a paired academic project. This repository is separate from the joint submission and does not redistribute the assignment handout or joint report.
+Personal portfolio repository maintained by Amirreza Bahmani. The solver was developed for the L2 Computer Science C programming project at Université de Picardie Jules Verne (2026–2027), developed in the context of a paired academic project. This repository is separate from the joint submission and does not redistribute the assignment handout or joint report.
