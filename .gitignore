@@ -1,0 +1,16 @@
+# Build artifacts
+*.o
+*.a
+/tsp
+
+# Local benchmark inputs and generated outputs
+/instances/
+/campaign_*/
+/logs/
+/hardware_monitoring.csv
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
