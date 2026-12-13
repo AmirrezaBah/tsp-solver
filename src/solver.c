@@ -71,7 +71,7 @@ int improve_tour(const Instance *instance, int tour[],
 
     if (instance == NULL || tour == NULL ||
         move_function == NULL || move_count == NULL ||
-        isnan(time_limit) || time_limit <= 0.0) {
+        !isfinite(time_limit) || time_limit <= 0.0) {
         fprintf(stderr, "Error: invalid arguments in improve_tour.\n");
         return 0;
     }
