@@ -85,10 +85,6 @@ bash tests/smoke.sh
 
 The smoke suite checks all 12 combinations of the three metrics, two automatic initializers and two move types on a synthetic instance, plus rejection of an invalid metric and invalid time limits at both CLI and library level. GitHub Actions builds with warnings treated as errors and runs the same suite on Ubuntu.
 
-## License
-
-The original solver software is provided under the [MIT License](LICENSE). Third-party TSPLIB instance files are not included or relicensed.
-
 ## Author and context
 
 Personal portfolio repository maintained by Amirreza Bahmani. The solver was developed for the L2 Computer Science C programming project at Université de Picardie Jules Verne (2026–2027), developed in the context of a paired academic project. This repository is separate from the joint submission and does not redistribute the assignment handout or joint report.
