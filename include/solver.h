@@ -4,7 +4,7 @@
 #include "moves.h"
 
 /*
-Pass INFINITY as time_limit for a search without a deadline.
+The time limit must be finite and strictly positive (seconds).
 On success, the returned cycle starts at city 0 (rotation only).
 Returns:
  1 if a local optimum was reached.
