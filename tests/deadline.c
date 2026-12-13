@@ -11,6 +11,10 @@ int main(void)
 
     if (!load_instance("examples/square.tsp", &instance))
         return 1;
+    if (!set_distance_type(&instance, DIST_ROUNDED_EUCLIDEAN)) {
+        free_instance(&instance);
+        return 1;
+    }
     for (unsigned i = 0; i < sizeof invalid / sizeof invalid[0]; ++i) {
         if (improve_tour(&instance, tour, two_opt_move, &moves, invalid[i]) != 0) {
             fprintf(stderr, "Library accepted an invalid deadline.\n");
