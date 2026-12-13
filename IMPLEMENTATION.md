@@ -150,7 +150,7 @@ A time-limited result is not certified as a local optimum.
 Only the `local_optimum` status indicates completion of a
 full neighbourhood search.
 
-The library also accepts `INFINITY` as its time limit.
+The library also requires a finite, strictly positive time limit; `INFINITY`, NaN, zero and negative limits are rejected.
 Floating-point gains are evaluated in long double using
 the computed double distances.
 
